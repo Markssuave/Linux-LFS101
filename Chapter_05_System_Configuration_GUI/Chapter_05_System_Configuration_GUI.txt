@@ -1,0 +1,68 @@
+LFS101 CHAPTER 5 - SYSTEM CONFIGURATION FROM THE GUI
+====================================================
+
+SYSTEM SETTINGS
+On a GNOME desktop, open Settings from the system menu or search Activities.
+Its categories cover displays, networking, date and time, users, and default
+applications. Names and locations vary by distribution and desktop version.
+GNOME Tweaks offers additional settings, including startup applications and
+some font and keyboard options. Use an extensions app to manage extensions.
+
+DISPLAY SETTINGS AND MONITOR MANAGEMENT
+Settings -> Displays controls resolution, refresh rate, scaling, orientation,
+and monitor arrangement. Native resolution usually gives a sharp image.
+Higher supported refresh rates can make motion appear smoother. Fractional
+scaling changes the size of interface elements, and Night Light changes
+display color temperature. Arrange display icons to match physical positions.
+Join Displays extends the workspace, Mirror repeats it, and Single Display
+uses one screen. You can designate a primary display.
+
+The course describes a 15-second confirmation when a configuration changes.
+If it is not confirmed in time, the old display settings are restored. The
+display lab practices viewing and changing resolution. Current interfaces may
+vary. Graphical tools handle ordinary display setup.
+
+DATE AND TIME
+Linux normally keeps system time in UTC and presents local time according to
+the selected time zone. Settings -> Date & Time controls the time zone,
+automatic time, and display format. Network Time Protocol (NTP) can keep the
+clock synchronized. Depending on the distribution, a service such as
+systemd-timesyncd or chrony performs synchronization.
+
+In a dual-boot setup, Linux commonly expects the hardware clock in UTC while
+Windows usually treats it as local time. Different interpretations can cause
+a time shift. The lab practices inspecting time and time-zone settings.
+
+NETWORK MANAGER
+NetworkManager manages profiles for wired Ethernet, Wi-Fi, mobile broadband,
+and VPNs. A wired connection commonly uses DHCP to obtain an IP address,
+gateway, subnet information, and DNS servers. A static configuration uses
+values supplied for the network. Open Settings -> Network or Wi-Fi and select
+the connection's gear to inspect its properties. `nmcli` is its CLI tool.
+
+To connect to Wi-Fi, enable Wi-Fi, select the network name, and provide the
+required credentials. Saved profiles can reconnect automatically. VPN types
+may require a distribution-specific NetworkManager plugin. The network lab
+examines and manages connection profiles.
+
+INSTALLING AND UPDATING SOFTWARE
+A package bundles software for installation. Dependencies are other packages
+needed by the software. Repositories publish package files and metadata.
+High-level package managers obtain packages and resolve dependencies. Low-
+level managers handle package files and their installation details.
+
+Debian/Ubuntu: dpkg is low-level and works with .deb packages. APT is the
+high-level family of tools. Ubuntu App Center and Synaptic offer graphical
+management. Ubuntu can also use Snap packages.
+
+Fedora/RHEL: RPM is the low-level package system. DNF is a high-level tool
+and GNOME Software provides a graphical interface. openSUSE also uses RPM,
+with Zypper and YaST Software Management for package operations.
+
+The Ubuntu software demonstration and package lab cover searching, installing,
+and removing packages. Check the name and source, inspect proposed changes,
+and follow authentication prompts for administrative actions.
+
+QUICK REVIEW
+Display confirmation -> revert if not accepted. NetworkManager -> connection
+profiles. dpkg -> individual Debian packages. APT -> repository dependencies.
