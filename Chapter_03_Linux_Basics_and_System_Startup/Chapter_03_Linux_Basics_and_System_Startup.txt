@@ -1,0 +1,73 @@
+LFS101 CHAPTER 3 - LINUX BASICS AND SYSTEM STARTUP
+==================================================
+
+PREPARING FOR TRAINING
+The course covers software requirements, distribution choices, installation
+methods, and a pre-installation checklist. A browser can present the lessons,
+while a Linux system lets you practice. Confirm available storage, memory,
+processor architecture, network access, and a reliable backup before setup.
+
+CHOOSING AND INSTALLING A DISTRIBUTION
+Choose according to hardware support, documentation, package ecosystem,
+maintenance, and your learning or work goals. The course demonstrates Ubuntu
+24.04 and CentOS Stream 9. An ISO is an installation image that can be used
+as virtual media or written to suitable installation media.
+
+A virtual machine runs a guest operating system using the host's resources.
+It is convenient for practice and recovery. Native installation uses the
+hardware directly. Dual boot places multiple operating systems on a machine
+and requires planning partitions and boot configuration carefully. VM
+isolation reduces the consequences of mistakes but is not an absolute
+security guarantee, particularly with shared files or devices.
+
+BOOT PROCESS
+1. Firmware initializes hardware and selects a boot device. On a legacy BIOS
+   system, the power-on self-test (POST) checks important hardware.
+2. A bootloader such as GRUB loads the Linux kernel and usually an initramfs.
+   BIOS systems commonly use an MBR-based boot path. UEFI systems use an
+   EFI System Partition to locate EFI boot programs.
+3. The kernel initializes memory, hardware, and essential subsystems.
+4. initramfs is an initial temporary filesystem that supplies early userspace
+   and drivers needed to locate and mount the real root filesystem.
+5. The init system, commonly systemd as process 1, starts services and brings
+   the system to the configured operating state. A graphical or text login
+   then lets users begin a session.
+
+KERNEL, INIT AND SERVICES
+The kernel manages CPU scheduling, memory, drivers, and access to hardware.
+The init process starts and supervises system services. systemd organizes
+resources as units and can start units according to dependencies. To inspect
+the Apache service in the course lab, use the service name provided by your
+distribution. For example, `systemctl status apache2` on Ubuntu or
+`systemctl status httpd` on many Red Hat-family systems. Press q to exit a
+pager. The service may be absent until installed.
+
+FILESYSTEMS AND PARTITIONS
+A partition identifies a defined range on a storage device. A filesystem
+provides the structures for storing and retrieving files, often on a
+partition. Examples of Linux filesystem types include ext4, XFS, and Btrfs.
+Mounting attaches a filesystem at a directory within the overall tree.
+Partitioning can separate data and administration, but it is not a backup.
+
+FILESYSTEM HIERARCHY STANDARD
+/          Root of the directory hierarchy.
+/home      Typical home directories for ordinary users.
+/root      The root user's home directory.
+/etc       System-wide configuration.
+/var       Variable data, such as logs and spool queues.
+/usr       User-space programs, libraries, and shared data.
+/boot      Files needed for booting, including kernel-related files.
+/dev       Device interfaces.
+/proc      Virtual filesystem exposing process and kernel information.
+/tmp       Temporary files; retention varies by system configuration.
+
+PATHS AND CASE
+An absolute path starts at /, for example /data/user1/images/photo.jpg.
+A relative path starts from the current directory. The name report.txt is
+normally different from Report.txt on case-sensitive Linux filesystems.
+In a GUI file manager, open the filesystem and directories to explore the
+hierarchy. A leading dot hides a name from default directory listings.
+
+QUICK REVIEW
+Firmware -> bootloader -> kernel and initramfs -> init -> services/login.
+Partition = storage region. Filesystem = organization of stored files.
