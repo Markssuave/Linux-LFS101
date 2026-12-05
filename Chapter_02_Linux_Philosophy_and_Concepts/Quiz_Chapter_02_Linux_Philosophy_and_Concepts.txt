@@ -1,0 +1,91 @@
+LFS101 CHAPTER 2 - PRACTICE AND KNOWLEDGE CHECK
+================================================
+
+Questions and choices below were shared in this chat. Unless marked otherwise,
+the answer is our suggested answer and the course feedback has not been seen.
+
+PRACTICE QUESTION 2.1
+Question: When did Linus Torvalds start writing the Linux kernel?
+Answer: 1991
+Explanation: Linus Torvalds began creating the Linux kernel in 1991. The
+kernel became the central component of Linux systems.
+
+PRACTICE QUESTION 2.2
+Question: Which of the following statements reflect key principles of the
+Linux philosophy? Select all answers that apply.
+Answer:
+- Linux is a free and open source operating system that builds on the Unix
+  legacy
+- Processes, devices, and network sockets are represented as file-like
+  objects and can often be managed using the same utilities as regular files
+- In Linux, all files are organized within a single unified directory tree
+  that begins at the root directory "/"
+Explanation: Linux builds on Unix ideas and uses one directory tree. Many
+system resources are made accessible through files or similar interfaces,
+so familiar tools can interact with them.
+
+PRACTICE QUESTION 2.3
+Question: Which of the following communication channels does the Linux
+community use to communicate? Select all answers that apply.
+Answer:
+- IRC channels
+- Mailing lists
+- Community events
+Explanation: Community members use live chat, email discussions, and events
+to ask questions, coordinate work, and share knowledge.
+
+KNOWLEDGE CHECK 2.1
+Question: Which of the following qualifications are required for participating
+in the Linux kernel development? Select all answers that apply.
+Answer:
+- A. Technical skills
+- B. A desire to contribute
+Explanation: Contributors need skills appropriate to their work and a desire
+to participate. A specific university degree or Linux Foundation membership
+is not required.
+
+KNOWLEDGE CHECK 2.2
+Question: What is the kernel in a Linux-based operating system?
+Answer: A. The component that manages communication between hardware and
+applications
+Explanation: The kernel is the core software that manages hardware resources
+and allows applications to use them.
+
+KNOWLEDGE CHECK 2.3
+Question: What is a desktop environment in Linux?
+Answer: D. A graphical user interface that runs on top of the operating system
+Explanation: A desktop environment gives you windows, menus, icons, and other
+visual tools. GNOME and KDE Plasma are examples.
+
+KNOWLEDGE CHECK 2.4
+Question: What is the command line in Linux?
+Answer: C. An interface where users type commands for the operating system
+to execute
+Explanation: You type an instruction, such as `ls`, and the system carries
+it out. `ls` lists directory contents.
+
+KNOWLEDGE CHECK 2.5
+Question: In addition to the kernel, what are some key purposes of the other
+software tools included in a full Linux distribution? Select all answers that
+apply.
+Answer:
+- A. Performing file-related operations
+- B. Providing system administration and user management
+- C. Taking care of software package management
+Explanation: These tools help users manage files, accounts, and installed
+software. Course feedback confirmed A, B, and C as correct and marked the
+previously suggested E incorrect. The earlier suggestion to select E was an
+error.
+
+KNOWLEDGE CHECK 2.6
+Question: Which of the following Linux distributions are binary-compatible
+with Red Hat Enterprise Linux (RHEL) and available as free alternatives?
+Select all answers that apply.
+Answer:
+- C. AlmaLinux
+- E. Rocky Linux
+Explanation: AlmaLinux and Rocky Linux are free systems designed for RHEL
+compatibility. CentOS Stream is upstream in RHEL development and follows RHEL
+API/ABI stability commitments. The course's feedback for this question was
+not shared, so the complete expected answer set, including whether it treats
+CentOS Stream as correct, remains unconfirmed.
