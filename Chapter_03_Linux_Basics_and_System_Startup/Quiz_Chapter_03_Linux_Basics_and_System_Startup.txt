@@ -1,0 +1,65 @@
+LFS101 CHAPTER 3 - KNOWLEDGE CHECK
+==================================
+
+Questions were shared in this chat. Course feedback for the answers below was
+not shared, so these are suggested answers rather than verified scores.
+
+QUESTION 3.1
+Question: What is the primary function of the BIOS (Basic Input/Output
+System) during the Linux boot process on an x86 system?
+Answer: B. Executes the Power-On Self-Test (POST) and initializes critical
+hardware components
+Explanation: When the computer starts, the BIOS checks and prepares important
+hardware before the boot process continues.
+
+QUESTION 3.2
+Question: A developer is creating an application and needs to store
+constantly changing data, such as log files and print queues. According to
+the Filesystem Hierarchy Standard (FHS), in which top-level directory should
+this variable data be stored?
+Answer: C. /var
+Explanation: /var holds data that changes during normal operation. Logs often
+go under /var/log and print queues under /var/spool.
+
+QUESTION 3.3
+Question: What is the fundamental difference between a disk partition and a
+filesystem in Linux?
+Answer: C. A partition defines the physical boundaries (a fixed area of the
+storage media), while a filesystem is the logical structure used to organize
+and retrieve files within that space.
+Explanation: A partition identifies a section of a storage device. A
+filesystem provides a way to organize and find files in storage.
+
+QUESTION 3.4
+Question: A new Linux administrator is trying to run a script, but the system
+keeps returning an error saying the file does not exist. The administrator
+confirms the file name is report.txt, but they typed the command as
+cat Report.txt. What is the most likely reason for the failure?
+Answer: A. The Linux filesystem is fully case-sensitive, so Report.txt is
+treated as a completely different file from report.txt.
+Explanation: On a typical Linux filesystem, uppercase and lowercase letters
+matter in filenames. The command should match the file's capitalization.
+
+QUESTION 3.5
+Question: Why is the Virtual Machine (VM) installation method "widely
+recommended for learners," even though native installation offers better
+performance?
+Answer: D. VMs are the safest and easiest way to experiment, as system
+failures inside the VM do not affect the host operating system.
+Explanation: A VM gives you a separate Linux environment, so you can usually
+recover from mistakes inside it without reinstalling your main system.
+
+QUESTION 3.6
+Question: Please select a possible correct full path for a file named
+photo.jpg on a Linux system.
+Answer: C. /data/user1/images/photo.jpg
+Explanation: The path starts at /, uses forward slashes between folders,
+and ends with the exact filename photo.jpg.
+
+QUESTION 3.7
+Question: Which of the following is a key characteristic of the Red Hat
+distribution family?
+Answer: B. Fedora serves as an upstream testing platform for RHEL (Red Hat
+Enterprise Linux).
+Explanation: Technologies developed in Fedora can move through CentOS Stream
+and eventually become part of RHEL.
