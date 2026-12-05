@@ -1,0 +1,56 @@
+LFS101 CHAPTER 4 - GRAPHICAL INTERFACE
+=====================================
+
+THE GRAPHICAL DESKTOP
+A graphical user interface (GUI) lets you work with windows, icons, menus,
+and a pointer. A command-line interface (CLI) accepts typed commands. Linux
+offers both, and users choose the appropriate tool for each task.
+
+HOW THE DESKTOP LOADS
+After the system starts, a display manager can present the graphical login,
+authenticate the user, and launch the selected desktop session. GDM is a
+GNOME display manager. A desktop environment supplies an integrated set of
+graphical components, including a window manager and session facilities.
+Examples include GNOME, KDE Plasma, Cinnamon, Xfce, and MATE.
+
+Wayland is a display protocol used by a compositor that handles graphical
+surfaces and input. X11 is an older display system. XWayland supports many
+X11 applications within a Wayland session. A desktop environment is distinct
+from the display protocol and the display manager.
+
+APPEARANCE AND CUSTOMIZATION
+Open Settings and choose Appearance or Background to select a wallpaper or
+theme. Options and labels depend on the desktop and distribution. GNOME
+Tweaks exposes additional font, window, and startup options. Extensions can
+alter desktop behavior and are managed through a suitable extensions app.
+The customization lab asks you to apply and inspect a desktop change.
+
+SESSION MANAGEMENT
+- Logging in authenticates a user and starts a session.
+- Logging out ends the user's session. Save open work first.
+- Locking protects the session while applications continue running.
+  Super+L commonly locks the screen. The Super key often bears a Windows logo.
+- Switching users allows another account to start or resume a session while
+  the first session can remain active.
+- Suspend places the machine in a low-power state. Shutdown ends the running
+  system. Restart shuts down and starts it again, including loading a kernel.
+
+APPLICATIONS AND DEFAULTS
+Use the Activities Overview and search to locate and launch applications.
+The Super key commonly opens the overview. Default Applications settings
+choose the program used for common actions or file types.
+
+FILES AND DIRECTORIES IN NAUTILUS
+GNOME Files, also called Nautilus, browses folders, creates and edits files,
+and supports search and sort options. A typical home path is /home/username.
+Ctrl+H toggles hidden names, Ctrl+F searches, and Ctrl+L enters a location.
+Hidden filenames usually begin with a dot, such as .bashrc.
+
+Deleting a file through the file manager normally moves it to Trash, where it
+can be restored before the trash is emptied. The user's home trash commonly
+uses ~/.local/share/Trash/files/. Other mounted filesystems may have their own
+trash locations. The file-sort and recovery labs practice these operations.
+
+QUICK REVIEW
+Display manager = login and session start. Desktop environment = interactive
+graphical workspace. XWayland = X11 application compatibility on Wayland.
