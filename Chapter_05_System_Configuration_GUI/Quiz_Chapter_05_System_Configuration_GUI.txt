@@ -1,0 +1,50 @@
+LFS101 CHAPTER 5 - KNOWLEDGE CHECK
+==================================
+
+Questions were shared in this chat. Course feedback for the answers below was
+not shared, so these are suggested answers rather than verified scores.
+
+QUESTION 5.1
+Question: A system administrator needs a specific monitoring application to
+start automatically every time a user logs in, but the application has no
+built-in "Start at Login" toggle. Which is the most reliable graphical tool
+to manage this startup behavior across all distributions?
+Answer: D. GNOME Tweaks under the Startup Applications tab.
+Explanation: In GNOME, the Startup Applications section lets you add an app
+to start when you sign in. Other desktop environments may use different tools.
+
+QUESTION 5.2
+Question: You are configuring a new multi-monitor setup and apply a resolution
+setting that causes your display to go blank. What is the built-in safety
+mechanism designed to prevent an unusable display?
+Answer: C. A confirmation dialog appears with a 15-second countdown to accept
+or revert the new display configuration.
+Explanation: If you cannot confirm the new setting before the timer ends, the
+system returns to the previous display configuration.
+
+QUESTION 5.3
+Question: Which low-level package manager is used by Debian-based
+distributions (like Ubuntu) for handling individual package files but
+requires a separate high-level manager to resolve software dependencies?
+Answer: B. dpkg
+Explanation: dpkg handles individual Debian packages. APT works at a higher
+level and can find and install the other packages a program needs.
+
+QUESTION 5.4
+Question: Which of the following package management utilities are used by
+Ubuntu? Select all answers that apply.
+Answer:
+- B. dpkg
+- D. Synaptic Package Manager
+Explanation: Ubuntu uses dpkg for Debian packages. Synaptic is a graphical
+package-management application available for Ubuntu.
+
+QUESTION 5.5
+Question: A user dual-boots Linux and Windows on the same machine and notices
+a time discrepancy when switching operating systems. Which statement accurately
+describes the underlying cause of this common issue?
+Answer: C. Linux uses UTC internally for timekeeping, but Windows, by default,
+stores the hardware clock as local time.
+Explanation: Linux commonly interprets the hardware clock as UTC, while
+Windows usually reads it as local time. The different assumptions can make
+the displayed time shift when switching systems.
