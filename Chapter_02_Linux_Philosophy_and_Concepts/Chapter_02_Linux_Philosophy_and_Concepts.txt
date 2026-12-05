@@ -1,0 +1,56 @@
+LFS101 CHAPTER 2 - LINUX PHILOSOPHY AND CONCEPTS
+================================================
+
+LINUX HISTORY
+UNIX influenced Linux's design and its tradition of composable tools. Linus
+Torvalds began developing the Linux kernel in 1991. Linux grew through global
+contributions and is used on servers, desktops, embedded devices, and more.
+
+LINUX PHILOSOPHY
+Linux and much of its ecosystem are free and open source. Free software
+freedoms include using, studying, modifying, and sharing software under the
+applicable license. GNU software supplies many common user-space tools.
+Programs can be combined to solve larger tasks, and plain text is a common
+format for configuration and command output.
+
+Many resources are exposed using files or file-like interfaces. Device files,
+process information, and ordinary files can often be inspected using familiar
+tools. The filesystem has a single hierarchy rooted at /, with other
+filesystems attached at mount points.
+
+LINUX COMMUNITY
+Linux is developed and maintained by a worldwide community of individuals,
+organizations, and vendors. Participants communicate through mailing lists,
+IRC channels, forums, issue trackers, and community events. Kernel development
+requires relevant technical ability and a desire to contribute. Formal Linux
+Foundation membership or a computer science degree is not a prerequisite.
+
+LINUX TERMINOLOGY
+- Kernel: core software that manages resources and interfaces with hardware.
+- Distribution: kernel plus packages, installation tools, repositories,
+  configuration, and support choices assembled into a usable system.
+- Bootloader: starts the kernel during boot, often allowing boot selection.
+- Process: a running program. A daemon is a background service process.
+- Filesystem: an organization and storage method for files and directories.
+- Desktop environment: graphical interface and associated desktop components.
+- Command line: text interface for entering commands through a shell.
+- X Window System and Wayland: technologies used in graphical display stacks.
+
+LINUX DISTRIBUTIONS
+Distributions package software for different audiences and goals. Debian and
+Ubuntu use the Debian package ecosystem. Fedora, RHEL, CentOS Stream,
+AlmaLinux, and Rocky Linux are associated with the Red Hat ecosystem.
+openSUSE belongs to the SUSE family. Fedora is an upstream source of
+technologies that may reach RHEL via CentOS Stream. AlmaLinux and Rocky Linux
+are free RHEL-compatible systems. CentOS Stream is upstream of the next RHEL
+minor release and has its own compatibility and update model.
+
+Linux supports multiple users, concurrent processes, and networking. A
+distribution's file-management, user-administration, and package-management
+tools perform different jobs from the kernel itself.
+
+REVIEW CHECK
+1. When did Linux kernel development begin? 1991.
+2. What connects programs with hardware? The kernel.
+3. What starts the directory hierarchy? The root directory, /.
+4. What combines a kernel and supporting software? A distribution.
