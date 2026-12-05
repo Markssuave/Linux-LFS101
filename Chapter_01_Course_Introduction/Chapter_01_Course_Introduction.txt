@@ -1,0 +1,47 @@
+LFS101 CHAPTER 1 - COURSE INTRODUCTION
+=======================================
+
+Scope: This review follows the portal's Course Introduction outline and
+summarizes the main points of its lessons.
+
+COURSE OVERVIEW
+The course introduces Linux for people who want to use or administer it.
+It covers graphical and command-line work, Linux distributions, system
+startup, files, networking, scripting, and security. Knowledge checks help
+you identify topics to revisit.
+
+MEET YOUR INSTRUCTORS AND ABOUT US
+The instructors introduced are Jerry Cooperstein, a longtime Linux educator
+and former Linux Foundation Director of Training; Kevin Smallwood, a technical
+instructor specializing in Linux systems, kernel internals, and drivers; and
+Flavia Cioanca, the Linux Foundation's Director of Training.
+
+The Linux Foundation supports collaboration on open-source software, hardware,
+standards, and data. Its education program develops training and offers
+certification exams. Foundation events bring contributors and users together
+to share knowledge and collaborate.
+
+THREE IMPORTANT PIECES OF CONTEXT
+1. Linux changes over time, so particular versions and interfaces may differ.
+2. Important concepts are intentionally repeated to reinforce learning.
+3. The course avoids preference debates and emphasizes practical knowledge.
+
+PREPARING YOUR SYSTEM
+You can view the course in a browser on another operating system. A Linux
+installation helps you carry out the labs and try commands. Chapter 3 explains
+distribution choice and installation methods, including a virtual machine,
+dual boot, and a dedicated machine.
+
+BUILT-IN DOCUMENTATION
+Manual pages describe commands and tools. Type `man ls` to read the manual
+for ls and press q to leave. The general pattern is `man <topic>`.
+
+PLACEHOLDERS IN EXAMPLES
+Angle brackets in documentation often mark a value you supply. For example,
+`ls <file-name>` becomes `ls report.txt` when the actual filename is
+report.txt. Avoid entering the placeholder literally.
+
+QUICK REVIEW
+- LFS101 combines concepts, graphical work, commands, and hands-on practice.
+- A browser is sufficient to view lessons, but practice requires Linux access.
+- Use `man` to learn the options and behavior of Linux tools.
