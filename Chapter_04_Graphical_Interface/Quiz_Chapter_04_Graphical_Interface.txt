@@ -1,0 +1,68 @@
+LFS101 CHAPTER 4 - KNOWLEDGE CHECK
+==================================
+
+Questions were shared in this chat. Course feedback for the answers below was
+not shared, so these are suggested answers rather than verified scores.
+
+QUESTION 4.1
+Question: Which of the following best describes the role of the Display
+Manager in Linux?
+Answer: B. It starts the graphics system, presents the login screen, and
+launches the desktop environment.
+Explanation: The display manager presents graphical login and starts your
+desktop session after you sign in.
+
+QUESTION 4.2
+Question: What is Wayland?
+Answer: C. A modern display server that is replacing X11 on current Linux
+distributions.
+Explanation: Wayland is the modern display-system option in the choices.
+Technically, it is a protocol used by a compositor to communicate with apps.
+
+QUESTION 4.3
+Question: An older application does not run properly under Wayland. What
+component allows it to run without switching back to X11?
+Answer: D. XWayland
+Explanation: XWayland lets many applications made for X11 work within a
+Wayland desktop session.
+
+QUESTION 4.4
+Question: What is the keyboard shortcut to lock the screen on most Linux
+desktop environments?
+Answer: B. Super+L
+Explanation: On many desktops, Super+L locks your session. The Super key
+often has a Windows logo, and shortcuts can be customized.
+
+QUESTION 4.5
+Question: What happens to your running applications when you lock the screen?
+Answer: A. All open applications continue running normally in the background.
+Explanation: Locking blocks access to the screen while programs continue
+their work in the background.
+
+QUESTION 4.6
+Question: On a GNOME-based system, where would you find settings that are not
+available in the standard Settings application?
+Answer: C. GNOME Tweaks
+Explanation: GNOME Tweaks offers extra options for things such as fonts,
+window behavior, and startup applications.
+
+QUESTION 4.7
+Question: When you delete a file in the Nautilus file manager, where does it
+go by default?
+Answer: C. It is moved to ~/.local/share/Trash/files/.
+Explanation: A deleted file from the home filesystem usually goes to Trash,
+where you can restore it. The tilde (~) refers to your home directory.
+
+QUESTION 4.8
+Question: Which of the following statements about the Linux file manager's
+hidden files feature is correct?
+Answer: A. Hidden files have names that begin with a period and can be shown
+by pressing Ctrl+H.
+Explanation: A name such as .bashrc is hidden in normal views. Ctrl+H shows
+or hides such files in many graphical file managers.
+
+QUESTION 4.9
+Question: On most current Linux distributions, when is a system restart
+typically required?
+Answer: D. After installing a new Linux kernel.
+Explanation: Restarting allows the computer to boot using the new kernel.
