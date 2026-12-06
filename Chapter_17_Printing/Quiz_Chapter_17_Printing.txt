@@ -1,0 +1,25 @@
+LFS101 CHAPTER 17 - KNOWLEDGE CHECK
+===================================
+
+The portal marked all three answers correct. Quiz result: 3/3 (100%).
+
+QUESTION 17.1
+Question: Which of the following can CUPS do? Select all answers that apply.
+Answer: A. Connect a local printer to a Linux system and share it over a network
+Answer: B. Connect a network printer to a Linux system
+Explanation: CUPS can create queues for both local and network printers.
+It can share a configured local queue with authorized network clients.
+
+QUESTION 17.2
+Question: How would you set the default printer to MFC9340CDW?
+Answer: A. lpoptions -d MFC9340CDW
+Explanation: lpoptions -d sets the default destination. lpstat -d reports
+which destination is currently the default.
+
+QUESTION 17.3
+Question: How would you combine several documents into one output pdf
+file? Select all answers that apply.
+Answer: A. qpdf --empty --pages A.pdf B.pdf C.pdf -- ABC.pdf
+Answer: B. pdftk A.pdf B.pdf C.pdf cat output ABC.pdf
+Explanation: Both commands copy the pages from A.pdf, B.pdf, and C.pdf
+in order to create one PDF with a valid document structure.
