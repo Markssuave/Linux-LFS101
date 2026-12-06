@@ -1,0 +1,59 @@
+LFS101 CHAPTER 16 - MORE ON BASH SHELL SCRIPTING
+================================================
+
+STRINGS AND TESTS
+Use ${#name} to get the length of the value in the variable name.
+Use ${name:offset:length} to extract part of that value. Offsets
+start at zero. In Bash, [[ -z $name ]] tests for an empty string and
+[[ -n $name ]] tests for a nonempty string. [[ $a == "$b" ]] tests
+literal equality. An unquoted right-hand operand can be a pattern.
+Use integer tests such as -eq and -lt, or use (( ... )) for arithmetic
+conditions. File tests include -e for existence, -f for a regular file,
+and -d for a directory.
+
+BOOLEAN EXPRESSIONS AND CASE
+Use && to continue after success, || to continue after failure, and
+! to negate a test or command status. Zero represents success in the
+shell. A case statement compares one expanded value against shell
+patterns in order. End an ordinary branch with ;; and use *) for
+the default branch.
+
+    case "$1" in
+        start|stop) printf '%s\n' "$1" ;;
+        *) printf 'Usage: %s {start|stop}\n' "$0" >&2 ;;
+    esac
+
+LOOPS
+A for loop iterates over words. The form for (( ... )) supports
+initialization, a condition, and a step. A while loop runs while its
+test succeeds. An until loop runs while its test fails. Each form
+uses do and done. Use break to exit the loop and continue to start
+its next iteration.
+
+TRACING AND REDIRECTION
+Use bash -n script.sh to check Bash syntax and bash -x script.sh to
+trace the whole script. To trace a region, put set -x before it and
+set +x after it. Bash traces expanded commands to standard error by
+default. Keep tracing away from commands that expand secrets.
+
+Use 2>> log to append standard error and 2> log to create or replace
+the log. Use >log 2>&1 to send standard output and error to one file.
+Use >/dev/null to discard stdout, 2>/dev/null to discard stderr, or
+>/dev/null 2>&1 to discard both. Redirection order matters.
+
+TEMPORARY FILES AND RANDOM DATA
+Use tmpfile=$(mktemp) or tmpdir=$(mktemp -d) to create a temporary
+path securely. Quote the returned path and remove it when finished.
+Use ASCII -d when typing the option. Avoid predictable names in
+shared temporary directories.
+
+Bash's $RANDOM supplies an integer from 0 through 32767 for simple
+script tasks. Linux exposes kernel-generated random bytes through
+/dev/random and /dev/urandom. Use an OS cryptographic randomness API
+or a suitable cryptographic utility when generating secrets.
+
+PRACTICE
+In a Linux VM, test strings, implement a case-based argument handler,
+and trace one branch. Create a temporary directory with mktemp -d,
+capture stdout and stderr separately, and clean up the directory.
+Hands-on lab execution remains pending.
