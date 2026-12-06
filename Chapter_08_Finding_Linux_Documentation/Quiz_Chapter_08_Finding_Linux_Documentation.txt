@@ -1,0 +1,48 @@
+LFS101 CHAPTER 8 - KNOWLEDGE CHECK
+==================================
+
+Course feedback confirmed all six answers. Quiz result: 6/6 (100%).
+
+QUESTION 8.1
+Question: You are trying to find documentation for the system call socket,
+but man socket keeps showing you the manual for the network interface
+command instead. Which command will specifically access the system call
+documentation?
+Answer: B. man 2 socket
+Explanation: Manual section 2 contains system calls. Giving the section
+number selects that reference when the same name exists elsewhere.
+
+QUESTION 8.2
+Question: You need to find a tool for file compression, but you cannot
+remember the specific command name. Which command is most effective for
+finding related documentation using a keyword?
+Answer: D. man -k compress
+Explanation: `man -k` searches page names and short descriptions. A keyword
+can find useful commands even when you do not know their names.
+
+QUESTION 8.3
+Question: When using the GNU Info system, what term is used to describe the
+individual "pages" or chapters that make up the documentation structure?
+Answer: C. Nodes
+Explanation: Info keeps related material in linked sections called nodes.
+
+QUESTION 8.4
+Question: You have navigated deep into an Info manual and want to return to
+the parent node. Which key should you press?
+Answer: D. u
+Explanation: `u` moves up to the parent node of the current node.
+
+QUESTION 8.5
+Question: Why is the help command often more reliable than command --help
+for bash built-in commands?
+Answer: B. help can list all built-in commands at once, whereas --help
+requires a specific command.
+Explanation: Bash supplies `help` for its own built-ins. You can list the
+built-ins with `help` or read a specific entry with a command like `help cd`.
+
+QUESTION 8.6
+Question: How can you determine if a command, such as cd or ls, is a shell
+built-in or an external program?
+Answer: A. By running the type command followed by the command name.
+Explanation: `type` reports how the current shell resolves the name. For an
+external program, it can show the executable's path.
