@@ -1,0 +1,43 @@
+LFS101 CHAPTER 14 - KNOWLEDGE CHECK
+===================================
+
+Course feedback confirmed all five answers. Quiz result: 5/5 (100%).
+
+QUESTION 14.1
+Question: Which command checks whether a host is online?
+Answer: A. ping
+Explanation: ping sends ICMP echo requests. A reply shows the target
+responded to ICMP at that time.
+
+QUESTION 14.2
+Question: Which of the following are graphical browsers used in Linux?
+Select all answers that apply.
+Answer: B. Mozilla Firefox
+Answer: C. Konqueror
+Answer: D. Google Chrome
+Explanation: Each provides a graphical interface. Lynx runs in a terminal.
+
+QUESTION 14.3
+Question: Which of the following are command line utilities that can
+be used to download web pages? Select all answers that apply.
+Answer: A. wget
+Answer: C. curl
+Explanation: Both can issue HTTP or HTTPS requests for web pages.
+
+QUESTION 14.4
+Question: Why is FTP use no longer considered up to modern standards?
+Select all answers that apply.
+Answer: A. It transmits unencrypted passwords which can be intercepted
+Answer: D. It is more than 40 years old and contains a lot of historical baggage
+Explanation: Plain FTP's protocol design exposes credentials in
+transit. The course also identifies its legacy design.
+
+QUESTION 14.5
+Question: Which of the following are valid commands to use with ssh?
+Select all answers that apply.
+Answer: A. ssh -l haskell eddie.com
+Answer: B. ssh root@eddie.com yum -y update
+Answer: D. ssh -l haskell eddie.com whoami
+Explanation: Use -l with the login name alone and give the host
+separately, or specify user@host as one argument. Any command after
+the host runs on the remote system if authentication and permissions permit.
