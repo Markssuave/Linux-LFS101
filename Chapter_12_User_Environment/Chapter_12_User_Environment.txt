@@ -1,0 +1,84 @@
+LFS101 CHAPTER 12 - USER ENVIRONMENT
+====================================
+
+ACCOUNTS, USERS, AND GROUPS
+who lists logged-in users. whoami prints the effective user name.
+id reports user and group IDs and group memberships. Regular accounts
+on current Ubuntu installations normally start at UID 1000. Root has
+UID 0 and broad access. sudo can delegate specific commands. The
+command su - username starts a login shell as that user after any
+required authentication.
+
+/etc/passwd holds local account information. /etc/shadow holds
+protected password hashes and aging data. /etc/group lists local
+groups. useradd, usermod, userdel, groupadd, and groupdel manage these
+records. Use usermod -aG group user to append a supplementary group
+while preserving existing supplementary groups.
+
+BASH STARTUP AND ALIASES
+A login Bash reads /etc/profile, then the first available of
+~/.bash_profile, ~/.bash_login, and ~/.profile. Interactive non-login
+Bash reads ~/.bashrc. Login profiles often source ~/.bashrc to share
+interactive settings. Startup files can set the prompt, the default
+editor, environment variables, and aliases.
+
+alias cdtmp='cd /tmp' defines a shortcut in the current shell. Add it
+to ~/.bashrc for later interactive shells and load that file with
+source ~/.bashrc. Use alias to inspect definitions and unalias cdtmp
+to remove the current definition.
+
+VARIABLES AND THE COMMAND PROMPT
+name=value creates a shell variable. export name makes that variable
+available to subsequently launched child processes. env shows the
+exported environment. set includes shell-only variables and other
+shell state.
+
+HOME is the home directory, PATH is the ordered, colon-separated
+command search list, and SHELL commonly records the login shell.
+Adding a directory to the front of PATH gives it precedence. Use
+command -v name to check which command would run.
+
+PS1 is the main interactive prompt. Bash expands \u for the username,
+\h for the short host name, and \w for the working directory. Try
+PS1='\u@\h:\w\$ ' in a practice shell. The \$ escape produces $ for
+regular users and # for root.
+
+COMMAND HISTORY AND EDITING
+Up and Down recall history entries. Ctrl-R searches backward.
+history shows numbered commands and !70 executes entry 70. Use !70:p
+to print the expansion. Bash commonly saves history to ~/.bash_history.
+Its behavior can be customized with HISTFILE, HISTSIZE, HISTFILESIZE,
+and HISTCONTROL. Ctrl-A and Ctrl-E move to the start and end of the
+line. Ctrl-U and Ctrl-K remove text to the left and right.
+
+FILE PERMISSIONS
+ls -l displays owner, group, and permission triplets for owner,
+group, and others. Read is 4, write is 2, and execute is 1. Mode 750
+gives rwxr-x---. Directory execute allows traversal, and directory
+read lists names. Directory write, combined with traversal, allows
+creating or deleting entries.
+
+chmod u+x script.sh adds user execute permission. chmod 640 notes.txt
+sets an explicit mode. chown user:group file changes ownership, and
+chgrp group file changes the group alone. umask clears permission
+bits requested when an object is created.
+
+LABS AND PRACTICE
+12.1 Deploying aliases. Define a shortcut and try it in the current
+shell. Add it to ~/.bashrc and verify that a new shell recognizes it.
+
+12.2 Adding /tmp to Your Path. In a practice shell, use
+export PATH="$PATH:/tmp" and check the resulting value. Use a trusted
+private directory for permanent executable storage.
+
+12.3 Changing the Command Line Prompt. Set PS1 to include \w, change
+directories, and observe how the prompt updates.
+
+12.4 Command History. Use the arrow keys, history, Ctrl-R, and a
+numbered expansion to inspect and rerun a harmless command.
+
+The portal displayed Chapter 12 completion. Command execution in a
+Linux VM remains pending.
+
+Course lesson:
+https://trainingportal.linuxfoundation.org/learn/course/introduction-to-linux-lfs101/user-environment/introduction?page=1
