@@ -1,0 +1,58 @@
+LFS101 CHAPTER 6 - COMMON APPLICATIONS
+======================================
+
+CHAPTER OVERVIEW
+Linux has everyday tools for browsing the web, handling email and office
+files, writing software, playing and editing media, and working with
+graphics. Choose an application for the job, the required file format,
+and the hardware you have.
+
+INTERNET APPLICATIONS
+A web browser opens websites and web apps. Firefox and Chromium are examples.
+An email client, such as Thunderbird, handles reading, sending, and organizing
+mail. A desktop client and webmail are two ways to access the same mailbox
+when the mail service supports them.
+
+PRODUCTIVITY AND DEVELOPMENT APPLICATIONS
+LibreOffice includes Writer for documents, Calc for spreadsheets, and
+Impress for slides. Office files with complex formatting can look different
+when moved between editors. ONLYOFFICE Desktop Editors is an alternative
+to try when you need an editable `.docx` with higher layout fidelity.
+
+For development, an editor or integrated development environment (IDE) helps
+write code. A compiler turns source code into a form a computer can run. A
+debugger helps trace what code is doing. Version control, such as Git, tracks
+changes so you can compare or restore earlier revisions.
+
+MULTIMEDIA APPLICATIONS
+Media players such as Totem or VLC play audio and video. MP4 is a container
+that holds media tracks. A codec encodes or decodes the data in a track.
+A player can recognize an MP4 file and still need an extra codec to play it.
+The quiz uses a fresh Fedora installation as an example of a system where
+some patent-encumbered codecs may need separate installation.
+
+Audacity edits audio. Video editors such as DaVinci Resolve can have specific
+GPU requirements. The course's example calls for a supported dedicated AMD
+or NVIDIA GPU on Linux, so it points out the risk of relying on Intel
+integrated graphics. Check the exact editor version when planning a real
+installation.
+
+GRAPHICS EDITORS AND UTILITIES
+GIMP edits raster images, which are grids of pixels. Inkscape creates vector
+graphics, which are shapes and paths that stay crisp when scaled. An SVG
+logo is a good fit for Inkscape. Shotwell organizes and manages photos.
+Scribus is for page layout. ImageMagick provides command-line tools such as
+`magick` for converting or processing many images in a script.
+
+LAB 6.1. EXAMINING INSTALLED APPLICATIONS
+The portal lists a lab for examining which applications are installed.
+To practice, open the app launcher on your Linux desktop and identify one
+installed app for each category you can find. Record what it does and any
+categories that would need additional software. This practice summary
+uses the portal lab title. The detailed lab instructions are unverified.
+
+PORTAL STATUS
+The course menu showed checks beside the Chapter 6 lesson and knowledge
+check. The overview, introductory transcript, topic list, and five questions
+were available. The Chapter 6 quiz score and final answer feedback remain
+unverified.
