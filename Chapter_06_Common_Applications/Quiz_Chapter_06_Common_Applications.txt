@@ -1,0 +1,51 @@
+LFS101 CHAPTER 6 - KNOWLEDGE CHECK
+==================================
+
+Questions and choices were shared in this chat. The answers are suggested.
+The course feedback and score remain unverified.
+
+QUESTION 6.1
+Question: You are a freelance designer who regularly receives .docx files
+with complex formatting from clients who use Microsoft Office. When you
+open these files in LibreOffice, the layout shifts noticeably. What is the
+most appropriate course of action?
+Answer: C. Try ONLYOFFICE Desktop Editors, which is designed for higher-fidelity
+Microsoft Office format compatibility.
+Explanation: It preserves the editable document format and may better match
+the original layout.
+
+QUESTION 6.2
+Question: You have just installed Fedora on a new machine. When you try to
+play an MP4 video in Totem, nothing plays and you see a message about missing
+codec support. What is the most likely explanation?
+Answer: B. Fedora does not include proprietary and patent-encumbered codecs by
+default for legal reasons, and the required codec packages need to be installed
+separately.
+Explanation: MP4 holds the media tracks. Totem needs the matching decoder to
+play those tracks, and the error indicates that it is missing.
+
+QUESTION 6.3
+Question: A colleague recommends installing DaVinci Resolve on your Linux
+machine for a video production project. Your laptop uses Intel integrated
+graphics. What should you be aware of before proceeding?
+Answer: C. DaVinci Resolve on Linux requires a supported dedicated AMD or NVIDIA
+GPU. Intel integrated graphics are not officially supported, making it unlikely
+to run on your machine.
+Explanation: The laptop lacks the supported dedicated GPU described in the
+question.
+
+QUESTION 6.4
+Question: You are looking for a tool to create a logo for a new project. The
+logo needs to be scalable to any size without loss of quality. Which
+application is the most appropriate choice?
+Answer: B. Inkscape
+Explanation: Inkscape draws logos as vector shapes and paths that stay crisp
+when resized.
+
+QUESTION 6.5
+Question: You need to automate the conversion of 500 JPEG images to PNG
+format as part of a batch processing workflow. Which tool is best suited
+for this task?
+Answer: A. ImageMagick (magick command)
+Explanation: ImageMagick has a command-line interface, so a script can
+convert many images in a single batch.
