@@ -1,0 +1,110 @@
+LFS101 CHAPTER 7 - COMMAND-LINE OPERATIONS
+==========================================
+
+COMMAND-LINE MODE OPTIONS
+A shell interprets commands. In a graphical session, a terminal emulator
+opens a window that runs the shell. A virtual terminal provides a separate
+text-only screen. Ctrl+Alt+F<n> can switch between virtual terminals, with
+the exact keys depending on the system. Utilities such as `date`, `whoami`,
+and `pwd` report the time, current user, and current directory.
+
+The command line normally starts with a command and can include options and
+arguments. Options change what the command does. Arguments supply the items
+it works on. You can get a graphical or text-only boot with the appropriate
+systemd target. Switching targets can end the graphical session.
+
+BASIC OPERATIONS
+Sign in with your account on a text terminal and run `exit` to end the shell.
+`sudo` runs an authorized command with elevated privileges. Use `visudo` to
+edit sudo rules with a syntax check. `shutdown` coordinates an orderly stop
+or reboot so applications can close and pending writes can finish.
+
+`command -v` and `type` tell you how the shell resolves a command. `which`
+looks for an executable on PATH, while `whereis` can locate binaries and
+related documentation. A shell built-in, alias, or function may have no
+standalone executable.
+
+`cd` changes directories, `pwd` prints the current directory, and `ls`
+lists entries. An absolute path starts with `/`. A relative path starts
+where you are. `.` means the current directory, `..` means its parent, and
+`~` expands to your home directory. For example, from `/home/student`,
+`cd ../../var/log` reaches `/var/log`. `cd -` returns to the previous
+directory. `pushd`, `popd`, and `dirs` work with a stack of directories.
+
+A hard link is another directory entry for the same inode, the filesystem
+record for a file. A symbolic link stores a target path, can point to a
+directory, and can cross filesystems. `ln target alias` creates a hard link
+and `ln -s target alias` creates a symbolic link. A symbolic link may break
+if its target path moves.
+
+WORKING WITH FILES AND DIRECTORIES
+`cat` prints file contents, `less` lets you page through them, and `head`
+and `tail` show the beginning or end. `touch` creates an empty file if it
+does not exist or updates its timestamps if it does. Use `cp` to copy,
+`mv` to move or rename, and `rm` to remove files.
+
+`mkdir -p` creates all missing parent directories. `rmdir` removes empty
+directories. `rm -r` removes directories recursively, including contents.
+Read the target path carefully and use `rm -ri` while learning if you want
+a prompt before each removal. Shell patterns such as `*`, `?`, and `[abc]`
+match filenames. Check what a pattern matches before using it with `rm`.
+
+In Bash, `PS1` controls the prompt. `\u`, `\h`, and `\w` display the user,
+host, and working directory. `\$` displays a dollar sign for ordinary
+users and a hash for root. Single quotes preserve those escapes in an
+assignment such as `PS1='\u@\h \$ '`. Add a tested preference to `~/.bashrc`
+to use it in later interactive Bash sessions.
+
+STREAMS, REDIRECTION, AND PIPES
+Standard input is file descriptor 0, standard output is 1, and standard
+error is 2. `<` reads input from a file. `>` writes output to a file and
+replaces existing contents. `>>` appends. `2>` redirects errors and
+`command > file 2>&1` sends both output and errors to that file. Order
+matters because `2>&1` copies the current destination of standard output.
+A pipe `|` connects the standard output of one command to the standard
+input of another.
+
+SEARCHING FOR FILES
+`locate` searches an index and can miss recent changes until `updatedb`
+refreshes it. `find` walks the filesystem as it searches. Use a starting
+path, then tests such as `-type f` for regular files, `-type d` for
+directories, `-name` for names, and `-size` for sizes. Quote wildcard
+patterns so the shell passes them to `find`. `-exec` runs a command on the
+matches. Review the matches before choosing a destructive action.
+
+INSTALLING SOFTWARE
+Packages bundle an application or component with metadata. Package managers
+keep track of installed files and dependencies. Low-level tools such as
+`dpkg` and `rpm` can install or query local package files. High-level tools
+such as `apt`, `dnf`, and `zypper` work with repositories and resolve
+dependencies. On Debian-based systems, `apt update` refreshes the package
+index. Install and remove packages only in the intended Linux environment.
+
+LABS AND PRACTICE
+7.1 Turning Off the Graphical Desktop. Practice switching between graphical
+and text modes with systemd targets and returning to the graphical mode.
+Use a practice VM and save your work before switching targets.
+
+7.2 Locating Applications. Compare shell lookup and filesystem lookup.
+`type` can identify a built-in or alias, while `which` and `whereis` can
+help locate executable files or related files on disk.
+
+7.3 Creating, Moving, and Removing Files. From `/home/student`, create
+`exercise.txt` with `touch`, move it with `mv exercise.txt ../../tmp`,
+verify the result with `ls /tmp/exercise.txt`, and remove that practice file
+by its absolute path.
+
+7.4 Finding Directories and Creating Symbolic Links. Use
+`find / -type d -name init.d` and examine the matches. If `/etc/init.d`
+exists, practice `ln -s /etc/init.d ~/init.d` and inspect it with `ls -l`.
+Some current installations omit that legacy directory.
+
+7.5 Installing and Removing Software Packages. Use the lab distribution's
+high-level package manager to install and remove the example `dump` package.
+Check whether it is already installed before the exercise, and review any
+dependency changes the package manager proposes.
+
+PORTAL STATUS
+The Chapter 7 lesson reached 100% and the knowledge check scored 5/5.
+The lab sections describe the portal walkthroughs. Hands-on execution in
+a separate Linux practice machine is pending.
