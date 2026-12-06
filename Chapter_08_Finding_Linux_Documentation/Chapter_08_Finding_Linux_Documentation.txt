@@ -1,0 +1,66 @@
+LFS101 CHAPTER 8 - FINDING LINUX DOCUMENTATION
+==============================================
+
+WHERE TO LOOK
+Linux has several local documentation sources. Start with `man` for a
+reference, `info` for a linked manual, `command --help` for a quick list of
+options, and Bash `help` for shell built-ins. Desktop help, package files,
+and official distribution documentation fill in the rest. Check the version
+of the command when examples differ across systems.
+
+THE MANUAL PAGES
+`man name` opens the first matching manual page. Common headings include
+NAME, SYNOPSIS, DESCRIPTION, OPTIONS, EXAMPLES, and SEE ALSO. In the usual
+pager, `/pattern` finds text, `n` moves to the next match, and `q` exits.
+In command syntax, material in square brackets is usually optional.
+
+`man -f name` (also `whatis name`) looks up an exact page name. `man -k word`
+(also `apropos word`) searches page names and short descriptions by keyword.
+`man -a name` can show all matching pages. When a name occurs in several
+sections, pass the number first, as in `man 3 printf` or `man 2 socket`.
+
+MANUAL SECTIONS
+1 covers user commands, 2 system calls, 3 library functions, 4 special files
+and devices, 5 file formats and conventions, 6 games, 7 miscellaneous topics,
+8 system administration commands, and 9 kernel routines on systems that
+provide that section. A reference such as `printf(3)` means the page named
+`printf` in section 3.
+
+GNU INFO
+`info topic` opens a manual made up of linked sections called nodes. In the
+standalone reader, `n` moves to the next node, `p` to the previous node,
+`u` to the parent, and `l` to the last visited node. Follow links to jump to
+related material. Press `q` to quit. The relevant Info manual must be
+installed for the command to show its full documentation.
+
+COMMAND-LINE HELP
+`ls --help` or `mkdir --help` prints quick usage and options for common GNU
+commands. Separate programs handle their own flags. Bash's `help` lists
+built-ins, and `help cd` explains the built-in `cd`. `type cd` or `type ls`
+reports whether a name resolves to a built-in, alias, function, or executable.
+
+DESKTOP, PACKAGE, AND ONLINE HELP
+GNOME Help uses Yelp, and KDE has KHelpCenter. Package-specific files such
+as READMEs, changelogs, and examples often live in `/usr/share/doc`. Use
+your distribution's handbook, official wiki, or forums when local pages
+leave a distribution-specific question unanswered.
+
+LABS AND PRACTICE
+8.1 Working with man. Open `man man` and search for `EXAMPLES`. Find
+compression-related commands using `man -k compress` or `apropos compress`.
+Open the library function reference with `man 3 printf`.
+
+8.2 Working with info. Open `info cpio` and follow the menu to Tutorial.
+Try `u` to return to the parent node and `q` to leave Info.
+
+8.3 Working with Command Line help. Compare `mkdir --help`, which prints
+options inline, with `man mkdir`, which opens the full reference.
+
+8.4 Working with Graphical Help Systems. Find the desktop help viewer and
+open a manual page for `printf`. On GNOME, `yelp man:printf` is one way to
+open it directly. The steps depend on the desktop and installed help tools.
+
+PORTAL STATUS
+The Chapter 8 lesson reached 100% and the knowledge check scored 6/6.
+The lab sections describe the portal walkthroughs. Hands-on execution in
+a separate Linux practice machine is pending.
