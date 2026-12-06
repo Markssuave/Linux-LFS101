@@ -1,0 +1,70 @@
+LFS101 CHAPTER 12 - KNOWLEDGE CHECK
+===================================
+
+Course feedback confirmed all ten answers. Quiz result: 10/10 (100%).
+
+QUESTION 12.1
+Question: Which of the following statements are true? Select all
+answers that apply.
+Answer: B. sudo is safer to use than su
+Answer: C. Normal userids have values of 1000 or greater
+Explanation: sudo can delegate specific privileged commands. The
+course uses the current distribution convention for ordinary UIDs.
+
+QUESTION 12.2
+Question: What are advantages of startup files? Select all answers
+that apply.
+Answer: B. They can set command line shortcuts and aliases
+Answer: D. They can set the default text editor
+Explanation: A startup file can define aliases and editor preferences
+such as EDITOR.
+
+QUESTION 12.3
+Question: Which command is used to create an alias, cdtmp for cd /tmp?
+Answer: D. alias cdtmp='cd /tmp'
+Explanation: The alias builtin takes name=value syntax. The quotes
+keep the command and argument together.
+
+QUESTION 12.4
+Question: Which of the following is a commonly used environment variable?
+Answer: D. HOME
+Explanation: HOME stores the path to the user's home directory.
+
+QUESTION 12.5
+Question: Which of the following environment variables is used to
+specify the prompt string?
+Answer: B. PS1
+Explanation: Bash uses PS1 to format the primary interactive prompt.
+
+QUESTION 12.6
+Question: Which of the following will set your bash prompt to include
+the current working directory?
+Answer: A. export PS1='\w$ '
+Explanation: Bash replaces the \w escape with the working directory.
+
+QUESTION 12.7
+Question: How would you find the name of a previously used command
+and easily rerun that command without having to type it at the prompt?
+Answer: B. Press the Up arrow key until you locate the command, and then press Enter to rerun the command
+Explanation: Up moves backward through history. Enter executes the
+recalled command.
+
+QUESTION 12.8
+Question: How would you run command 70 from your previous history in
+one step?
+Answer: C. !70
+Explanation: The exclamation mark followed by a history number expands
+to that entry.
+
+QUESTION 12.9
+Question: Where does the shell store the command history?
+Answer: B. ~/.bash_history
+Explanation: Bash uses this path by default. HISTFILE can specify a
+different file.
+
+QUESTION 12.10
+Question: Which of the following permissions provides read and
+execute access?
+Answer: D. r-x
+Explanation: r grants read access and x grants execute or traversal
+access. The middle dash means write permission is absent.
