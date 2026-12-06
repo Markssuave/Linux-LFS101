@@ -1,0 +1,66 @@
+LFS101 CHAPTER 14 - NETWORK OPERATIONS
+======================================
+
+ADDRESSES AND NAME RESOLUTION
+IPv4 uses 32-bit addresses such as 192.0.2.10. IPv6 uses 128-bit
+addresses such as 2001:db8::10. A prefix such as /24 identifies
+how many leading bits specify the network. Class A, B, and C are
+historical IPv4 categories. Modern routing uses explicit prefixes.
+Interfaces can receive settings dynamically through DHCP or use
+static configuration. IPv6 can also use router advertisements for
+stateless address configuration.
+
+DNS maps hostnames to records such as IPv4 A and IPv6 AAAA records.
+/etc/hosts holds local mappings, /etc/nsswitch.conf determines
+how the system looks up hosts, and /etc/resolv.conf exposes DNS
+resolver settings. Distribution services may generate the latter.
+getent hosts example.com uses the system resolver, while dig, host,
+and nslookup are useful for DNS queries.
+
+CONFIGURATION AND DIAGNOSIS
+Use ip link to check interfaces, ip addr to inspect addresses, and
+ip route to show routing entries. The default route supplies a
+gateway for destinations without a more specific route. ifconfig
+and route are legacy commands. Persistent configuration varies by
+distribution and may use NetworkManager, Netplan, or systemd-networkd.
+
+ping checks ICMP reachability. A timeout can result from ICMP filtering,
+so try a relevant service check when interpreting the result.
+traceroute shows hops by eliciting replies with progressively
+higher packet lifetimes. Some hops may omit replies. ss summarizes
+local sockets, and ss -ltn shows listening TCP sockets numerically.
+ethtool reports Ethernet details on supported interfaces.
+
+BROWSERS AND COMMAND-LINE DOWNLOADS
+Firefox, Chrome, and Konqueror are graphical browsers. Lynx is a
+terminal browser. wget typically saves a download to a file.
+curl displays response data on standard output by default. Use
+curl -I for response headers, curl -L to follow redirects, and
+curl -o filename to choose a local output file.
+
+REMOTE COMMANDS AND FILE TRANSFERS
+Plain FTP sends passwords and data without encryption. SSH supplies
+encrypted remote login and command execution. ssh user@host whoami
+runs whoami remotely and returns its output. The equivalent login
+form is ssh -l user host. Verify a host's identity and use an account
+authorized for the system.
+
+scp local.txt user@host:/path/ copies a file to a remote host.
+scp user@host:/path/remote.txt . copies a file to the current directory.
+sftp provides interactive encrypted file transfer through SSH.
+
+LABS AND PRACTICE
+14.1 Network Troubleshooting. Inspect the address and route from a
+practice VM, test local gateway and remote reachability, check DNS
+with getent or dig, and use traceroute to compare paths. Each check
+narrows the failure to a different part of the connection.
+
+14.2 Non-Graphical Browsers. View a page with a terminal browser
+or compare the output of wget and curl against a known URL.
+Check which options display headers, follow redirects, and save a copy.
+
+The portal showed Chapter 14 completion. The lab notes above are
+practice summaries. Command execution in a Linux VM remains pending.
+
+Course lesson:
+https://trainingportal.linuxfoundation.org/learn/course/introduction-to-linux-lfs101/network-operations/introduction?page=1
