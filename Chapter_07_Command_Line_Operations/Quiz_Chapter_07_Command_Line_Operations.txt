@@ -1,0 +1,43 @@
+LFS101 CHAPTER 7 - KNOWLEDGE CHECK
+==================================
+
+Course feedback confirmed all five answers. Quiz result: 5/5 (100%).
+
+QUESTION 7.1
+Question: You want to redirect both the standard output and the error
+messages of a command called backup_script into a file named process.log to
+audit the results later. Which command is correct?
+Answer: C. backup_script > process.log 2>&1
+Explanation: `>` sends standard output to process.log. `2>&1` then sends
+standard error to the same destination.
+
+QUESTION 7.2
+Question: You are working in your home directory (/home/student) and need to
+navigate to the /var/log directory. Which command utilizes a relative path
+to get you there?
+Answer: B. cd ../../var/log
+Explanation: The two `..` components take you up to `/`, then `var/log`
+takes you down to the requested directory.
+
+QUESTION 7.3
+Question: You have a large source file that you need to reference in three
+different project directories to keep file sizes low and ensure updates to
+the source are visible everywhere. Which tool should you use?
+Answer: B. A symbolic (soft) link
+Explanation: Each symbolic link points to the same source path. The three
+directories can open the source without storing separate copies.
+
+QUESTION 7.4
+Question: You need to create a new, empty directory path:
+/projects/2026/q3/reports. The /projects directory does not exist yet.
+Which command will create the entire tree in one step?
+Answer: D. mkdir -p /projects/2026/q3/reports
+Explanation: The `-p` option creates the missing parent directories along
+with `reports`.
+
+QUESTION 7.5
+Question: You need to find all regular files named config within the /etc
+directory. Which command is the most precise?
+Answer: A. find /etc -type f -name config
+Explanation: `find` starts at `/etc`, `-type f` limits matches to regular
+files, and `-name config` matches the exact filename.
