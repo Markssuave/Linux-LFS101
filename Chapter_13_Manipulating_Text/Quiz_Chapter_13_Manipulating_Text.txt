@@ -1,0 +1,87 @@
+LFS101 CHAPTER 13 - KNOWLEDGE CHECK
+===================================
+
+Course feedback confirmed all twelve answers. Quiz result: 12/12 (100%).
+
+QUESTION 13.1
+Question: Which command is used to combine three files into a fourth file?
+Answer: A. cat file1 file2 file3 > file4
+Explanation: cat reads the three files in order and redirection writes
+the combined output to file4.
+
+QUESTION 13.2
+Question: Which command is often used to send text to the screen or
+output file?
+Answer: A. echo
+Explanation: echo writes its arguments to standard output, which can be
+redirected to a file.
+
+QUESTION 13.3
+Question: Which of the following commands can be used to view the last
+15 lines of a file? Select all answers that apply.
+Answer: B. tail -15 some_file
+Answer: C. tail -n15 some_file
+Explanation: Both course examples request the last 15 lines.
+
+QUESTION 13.4
+Question: Which of the following commands will replace all instances
+of the word "dog" with "pig" in the file named "some_file" and send
+the output to stdout? Select all answers that apply.
+Answer: A. sed -e s/dog/pig/g some_file
+Answer: C. sed -e s:dog:pig:g some_file
+Answer: D. cat some_file | sed -e s/dog/pig/g
+Explanation: Each command uses g for all matches per line and writes to
+standard output. The first two use different delimiters. These patterns
+also replace dog inside a longer word.
+
+QUESTION 13.5
+Question: Consider a data file /usr/data/employee that contains the
+information of 300 employees, in the following format:
+(emp-name:age:date-of-birth). Select the correct syntax of the awk
+command that prints the name and date-of-birth.
+Answer: C. $ awk -F: '{ print $1 $3 }' /usr/data/employee
+Explanation: -F: splits on colons. The action concatenates fields 1 and 3.
+A comma between the field references adds the output field separator.
+
+QUESTION 13.6
+Question: Identify the command option that should be present in the
+paste command to combine two files with a specified delimiter.
+Answer: A. -d
+Explanation: paste -d sets the delimiter between combined columns.
+
+QUESTION 13.7
+Question: Which command will combine two files that share a common field?
+Answer: C. join
+Explanation: join pairs records using the value of a shared field.
+
+QUESTION 13.8
+Question: In search patterns, what is the syntax to match the end of the string?
+Answer: C. $
+Explanation: The dollar sign anchors the pattern at the end.
+
+QUESTION 13.9
+Question: Which commands can be used to print the lines that contain the
+numbers 0–5 in a file? Select all answers that apply.
+Answer: A. grep [0,1,2,3,4,5] filename
+Answer: B. grep [0-5] filename
+Explanation: The portal accepted both character classes. A also matches
+commas. In the shell, quote '[0-5]' for a digits-only match.
+
+QUESTION 13.10
+Question: Which of the following grep commands can be used to print out
+all of the lines that do not match the specified pattern?
+Answer: B. grep -v [pattern] <filename>
+Explanation: The -v option selects lines that fail the pattern match.
+
+QUESTION 13.11
+Question: Which command is used to print strings of printable characters
+found in files?
+Answer: B. strings
+Explanation: strings scans files for runs of printable bytes.
+
+QUESTION 13.12
+Question: Which command is used to extract columns from a file to work
+on them later?
+Answer: D. cut
+Explanation: cut selects byte positions, character positions, or
+delimiter-separated fields.
