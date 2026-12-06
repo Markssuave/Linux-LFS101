@@ -1,0 +1,53 @@
+LFS101 CHAPTER 18 - LOCAL SECURITY PRINCIPLES
+=============================================
+
+ACCOUNTS AND LEAST PRIVILEGE
+Linux separates ordinary users, service accounts, and the privileged
+root account. root conventionally has UID 0. Use an ordinary account
+for daily work. File ownership, group membership, mode bits, and
+ACLs determine ordinary access. Administrative authority is usually
+required for system-wide package management, protected system files,
+and system service configuration. last displays recorded login
+history, which can help identify long-unused accounts.
+
+SUDO AND SU
+sudo runs a permitted command as another user, normally root, under
+policy. su starts a shell or runs a command with the selected user's
+identity, subject to authentication policy. Define limited grants in
+/etc/sudoers or its configured include files. Use visudo for editing
+and syntax validation. Use sudo -l to inspect permitted commands.
+Review authentication or journal logs for sudo activity. Debian-family
+systems with traditional syslog typically use /var/log/auth.log.
+
+PROCESS AND DEVICE ISOLATION
+Separate services under dedicated user accounts and grant access
+only to the files and devices they need. Kernel controls such as
+namespaces, capabilities, and mandatory access control can limit a
+service's reach. Review device permissions and group membership.
+Apply security updates to the operating system and applications.
+
+PASSWORD STORAGE AND POLICY
+/etc/passwd contains account metadata. On systems using shadow
+passwords, the restricted /etc/shadow file stores password hashes
+or lock markers and password-aging metadata. Password hashes support
+one-way verification. Algorithms and aging policies vary by system.
+
+PAM provides a configurable authentication stack. A password-quality
+module can check new passwords when passwd runs. An offline auditing
+tool can independently identify weak passwords in an authorized audit.
+Use chage -l USER to inspect password-aging settings. Password aging
+sets time limits and warning periods. Strong, unique passwords and
+multifactor authentication help reduce account takeover risk.
+
+PHYSICAL AND BOOT SECURITY
+Restrict physical access to machines and networking equipment. Control
+firmware settings and boot media, use boot-loader protections where
+needed, and encrypt storage to protect data on powered-off devices.
+Secure the room and lock unattended sessions. These measures help
+reduce tampering with storage, input devices, and network connections.
+
+PRACTICE
+In a Linux VM, inspect account information, list allowed sudo
+commands, review the system's authentication logs, and inspect
+password aging for a test account. Hands-on lab execution remains
+pending.
