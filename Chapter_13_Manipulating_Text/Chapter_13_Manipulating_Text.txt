@@ -1,0 +1,79 @@
+LFS101 CHAPTER 13 - MANIPULATING TEXT
+=====================================
+
+READING AND COMBINING TEXT
+cat file1 file2 > combined.txt concatenates two files in that order.
+cat reads standard input when it has no file arguments. echo prints
+its arguments. printf gives more predictable formatting in scripts.
+The > redirection replaces the destination, while >> appends to it.
+
+Use less to browse large files a screen at a time. head -n 15 file
+prints the first 15 lines and tail -n 15 file prints the last 15.
+tail -f follows new content in a growing file, such as a log.
+Use tools such as zcat, zless, zgrep, and their bzip2 or xz equivalents
+to read compressed content while keeping the original compressed file.
+
+PATTERNS AND STREAM EDITING
+In a regular expression, ^ anchors the start, $ anchors the end,
+. matches any single character, and * repeats the preceding pattern
+zero or more times. Square brackets define a character class.
+Quote patterns so the shell passes them to the program literally.
+For example, grep '[0-5]' file matches lines containing a digit
+in the specified range. A class like [0,1,2,3,4,5] also matches commas.
+
+grep prints matching lines. Use -v to invert the match, -i to ignore
+case, -n to show line numbers, and -E for extended regular expressions.
+strings extracts runs of printable characters from a file, which can
+help identify embedded messages in binary data.
+
+sed is a stream editor. sed 's/dog/pig/g' file sends the transformed
+text to standard output. g replaces every match on each line.
+Without g, it replaces only the first match per line. Another
+delimiter, such as s:dog:pig:g, can make patterns easier to read.
+Preview changes in standard output before using the in-place option.
+
+awk works with records and fields. For colon-separated input,
+awk -F: '{print $1, $3}' file prints the first and third fields
+with a separator. Writing $1 $3 concatenates the two field values.
+$0 is the whole input record, NF is the number of fields, and
+NR is the input record number.
+
+SORTING, JOINING, AND SPLITTING
+sort orders lines, with -n for numeric order and -r to reverse it.
+uniq handles adjacent duplicate lines. Use sort file | uniq -c to
+count repeated lines across an unsorted input.
+
+paste joins files line by line, using tabs by default. paste -d ','
+left right uses a comma. join matches records by a common field.
+Sort both inputs on the join key first. split -l 100 file part-
+creates pieces of up to 100 lines with a common filename prefix.
+
+OTHER TEXT UTILITIES
+tr reads standard input and translates, deletes, or squeezes
+characters. cut -d: -f1,3 file extracts selected fields. wc -l
+counts newline characters, wc -w counts words, wc -c counts
+bytes, and wc -m counts characters. tee sends its input to
+standard output and a named file. tee -a appends to that file.
+
+LABS AND PRACTICE
+13.1 Using sed. Practice a substitution on sample data, rerun it
+with the g flag, and inspect the differences before saving output.
+
+13.2 Parsing Files with awk (and sort and uniq). Extract a column
+from structured data, sort the values, and count adjacent
+duplicates with uniq -c.
+
+13.3 Using grep. Search a sample file with a quoted pattern.
+Compare matching lines with the inverse grep -v output.
+
+13.4 Using tee. Pipe the output from one command into tee to see
+and save it. Use tee -a for a second run when preserving the first.
+
+13.5 Using wc. Compare line, word, byte, and character counts
+for a small file.
+
+The portal showed Chapter 13 completion. The lab notes above are
+practice summaries. Command execution in a Linux VM remains pending.
+
+Course lesson:
+https://trainingportal.linuxfoundation.org/learn/course/introduction-to-linux-lfs101/manipulating-text/introduction?page=1
