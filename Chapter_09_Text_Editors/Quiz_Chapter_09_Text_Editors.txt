@@ -1,0 +1,40 @@
+LFS101 CHAPTER 9 - KNOWLEDGE CHECK
+==================================
+
+Course feedback confirmed all five answers. Quiz result: 5/5 (100%).
+
+QUESTION 9.1
+Question: You need to edit a system configuration file in /etc, but when
+you open it in nano and try to save, you can't. What's the most likely
+reason, and the fix?
+Answer: C. The file is protected; reopen it with sudo nano to save changes.
+Explanation: Opening a file to read it and writing changes require different
+permissions. A properly authorized admin can edit the protected file.
+
+QUESTION 9.2
+Question: Why is editing a system configuration file in a word processor a
+bad idea?
+Answer: B. They add hidden formatting that can make the file unusable.
+Explanation: The program expects plain text in a particular syntax.
+Formatting or a different file format can prevent it from reading the file.
+
+QUESTION 9.3
+Question: You want to add a line to an existing file from the command line
+without erasing what's already there. Which redirection should you use?
+Answer: C. A double >>, which appends the text to the file.
+Explanation: `>>` writes new output at the end of an existing file.
+
+QUESTION 9.4
+Question: You've been typing in vi, but suddenly your keystrokes are
+triggering strange behavior instead of appearing as text. What's the best
+first thing to do?
+Answer: A. Press Esc to return to command mode, then continue.
+Explanation: Esc gets you to a known mode. Press `i` from there when you
+want to type more text.
+
+QUESTION 9.5
+Question: Which statement correctly describes the difference between vi and
+emacs?
+Answer: B. vi is modal; emacs is modeless and uses Ctrl/Meta key combinations.
+Explanation: Vi switches between command and insertion modes. In ordinary
+Emacs editing, you type directly and issue commands with key combinations.
