@@ -1,0 +1,90 @@
+LFS101 CHAPTER 15 - KNOWLEDGE CHECK
+===================================
+
+Course feedback confirmed all twelve answers. Quiz result: 12/12 (100%).
+
+QUESTION 15.1
+Question: Which command is used to make some_script.sh executable?
+Answer: B. chmod +x some_script.sh
+Explanation: chmod +x adds execute permission to the script.
+
+QUESTION 15.2
+Question: Which of the following commands is used to manually pass a
+text file, script.sh, to the shell interpreter?
+Answer: A. bash script.sh
+Explanation: Bash opens the file and reads its commands directly.
+
+QUESTION 15.3
+Question: Which character is used to represent the continuation of a
+command over several lines?
+Answer: C. \
+Explanation: Bash joins a physical line to the next when an unquoted
+backslash is immediately followed by a newline.
+
+QUESTION 15.4
+Question: What are the different types of commands that can be used
+in a bash shell script?
+Answer: D. All of the above
+Explanation: Scripts can run compiled applications, Bash builtins,
+and other scripts.
+
+QUESTION 15.5
+Question: If you want to substitute the result of an expression (say
+echo /tmp) to be the argument for cd, how will you represent them?
+Select all answers that apply.
+Answer: A. cd `echo /tmp`
+Answer: D. cd $(echo /tmp)
+Explanation: Both forms use command substitution. The $(...) form is
+easier to quote and nest.
+
+QUESTION 15.6
+Question: Which of the following parameters contains the name of
+the script being executed?
+Answer: C. $0
+Explanation: $0 holds the name or path used to invoke the script.
+
+QUESTION 15.7
+Question: What commands are used to write the output of the free
+command to /tmp/free.out? Select all answers that apply.
+Answer: A. free >> /tmp/free.out
+Answer: C. free > /tmp/free.out
+Explanation: >> appends output and > overwrites the previous contents.
+
+QUESTION 15.8
+Question: Which are possible correct commands to add two numbers?
+Select all answers that apply.
+Answer: A. expr 2 + 3
+Answer: C. let x=( 1 + 2 ); echo $x
+Explanation: The portal accepted A and C. A prints 5. C reproduces the
+course's example, which has a Bash syntax error. Use let "x = 1 + 2"
+or x=$((1 + 2)) to set x to 3.
+
+QUESTION 15.9
+Question: Which of the following statements can be used to compare
+two strings? Select all answers that apply.
+Answer: A. if [ $STR1 == $STR2 ] ; then echo match found ; fi
+Answer: C. if [[ $STR1 = $STR2 ]] ; then echo match found ; fi
+Explanation: Bash supports == in [ ... ] and = in [[ ... ]]. In code,
+quote both values for literal comparison, especially when strings may
+contain spaces, be empty, or contain pattern characters.
+
+QUESTION 15.10
+Question: Which of the following are correct conditional options
+that can be used to test for file attributes? Select all answers
+that apply.
+Answer: A. -e
+Answer: C. -d
+Answer: D. -r
+Explanation: -e checks existence, -d checks for a directory, and -r
+checks readability. -z tests whether a string is empty.
+
+QUESTION 15.11
+Question: The NOT operator is represented as _____.
+Answer: A. !
+Explanation: A leading ! inverts the status of a command or test.
+
+QUESTION 15.12
+Question: In an if statement, the ____ operator is used with a name
+as argument to check if it exists and is a directory.
+Answer: B. -d
+Explanation: A -d test succeeds when the path resolves to a directory.
