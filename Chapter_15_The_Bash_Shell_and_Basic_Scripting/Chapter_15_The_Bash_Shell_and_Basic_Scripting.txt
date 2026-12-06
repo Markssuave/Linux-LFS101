@@ -1,0 +1,88 @@
+LFS101 CHAPTER 15 - THE BASH SHELL AND BASIC SCRIPTING
+=====================================================
+
+SCRIPTS AND EXIT STATUS
+Bash runs shell builtins, functions, compiled programs, and other
+scripts. A Bash script is a text file containing commands. Use
+bash script.sh to pass it to Bash directly. To run it as ./script.sh,
+add a Bash shebang and set execute permission with chmod +x script.sh.
+A shebang such as #!/usr/bin/env bash selects Bash from PATH.
+
+Commands return an exit status. Zero means success by convention and
+nonzero signals failure or another documented result. $? holds the
+status of the most recent foreground command. Capture it immediately
+if another command will run. A script can use exit N to set its
+status, and a function can use return N.
+
+QUOTING, REDIRECTION, AND PIPELINES
+A backslash immediately before a newline continues the command.
+Single quotes preserve literal text. Double quotes allow variable and
+command expansion while preserving argument boundaries. The semicolon
+separates sequential commands, && runs the next command after success,
+and || runs it after a nonzero result.
+
+Use > file to create or truncate output, >> file to append, < file
+to read standard input from a file, and 2> file to redirect standard
+error. The pipe operator | connects standard output to the next
+command's input. A pipeline usually reports the last command's exit
+status. Bash's pipefail option lets earlier failures affect the result.
+
+VARIABLES, PARAMETERS, AND FUNCTIONS
+Assignments use name=value with no spaces around the equals sign.
+Reference shell variables as "$name". export name makes a variable
+available to child processes. $(command) substitutes the command's
+standard output. Quote it when it should produce a single argument,
+as in cd "$(some_command)".
+
+$0 identifies the script invocation, $1 and $2 are the first two
+arguments, and $# holds the argument count. "$@" passes every
+positional argument as its own quoted word. Use braces for positions
+with more than one digit, such as 10.
+
+Define a function with name() { commands; }. It receives its own
+positional arguments and can use local variables. Return a status
+with return and print data with printf when a caller should capture it.
+
+CONDITIONALS AND ARITHMETIC
+An if statement runs commands according to exit status. Bash syntax
+is if condition; then commands; elif other_condition; then commands;
+else commands; fi. The ! operator inverts a status. [ ... ] requires
+spaces around its arguments. [[ ... ]] is Bash's conditional syntax.
+
+Use [[ "$a" == "$b" ]] for literal string equality. Quoting the
+right-hand operand prevents pattern matching. -z tests for an
+empty string and -n tests for a nonempty string. Numeric test
+operators include -eq, -ne, -lt, -le, -gt, and -ge. Common file
+tests are -e for existence, -f for a regular file, -d for a
+directory, and -r for readability.
+
+Use x=$((1 + 2)) for arithmetic expansion. With let, use the quoted
+expression let "x = 1 + 2". expr 2 + 3 also prints a sum.
+The quiz accepts an unquoted let example with parentheses and spaces.
+Bash requires a different form, such as the quoted example above.
+
+LABS AND PRACTICE
+15.1 Exit Status Codes. Run a successful command and a failing one.
+Capture $? immediately after each and compare the values.
+
+15.2 Working with Files and Directories in a Script. Work in a
+temporary directory. Use quoted paths and test with -d or -f
+before carrying out the relevant file operation.
+
+15.3 Passing Arguments. Print $0, $#, and each supplied argument.
+Test a path containing spaces.
+
+15.4 Environment Variables. Compare an ordinary assignment with
+an exported variable in a child Bash process.
+
+15.5 Working with Functions. Write and call a function with an
+argument. Use a local variable and return a meaningful status.
+
+15.6 Arithmetic and Functions. Pass two integers into a function
+and print their sum with arithmetic expansion.
+
+The portal showed Chapter 15 completion. The lab notes above are
+practice summaries. Command execution in a Linux VM remains pending.
+
+Course lesson:
+https://trainingportal.linuxfoundation.org/learn/course/introduction-to-linux-lfs101/the-bash-shell-and-basic-scripting/introduction?page=1
