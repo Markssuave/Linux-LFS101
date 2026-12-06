@@ -1,0 +1,58 @@
+LFS101 CHAPTER 11 - KNOWLEDGE CHECK
+===================================
+
+Course feedback confirmed all seven answers. Quiz result: 7/7 (100%).
+
+QUESTION 11.1
+Question: You run a single command in your terminal, and it launches
+several separate processes at once. What does this best illustrate
+about processes?
+Answer: B. A process is not the same as a program or command.
+Explanation: A process is a running instance. A single command can
+create multiple instances or launch several programs.
+
+QUESTION 11.2
+Question: A child process has finished, but its parent hasn't yet
+checked on it to collect its exit status. Which state is the child
+process in?
+Answer: C. Zombie, still listed until the parent cleans it up.
+Explanation: Linux retains the child's exit status until the parent
+collects it.
+
+QUESTION 11.3
+Question: An unprivileged user runs passwd to change their password,
+and the process is able to write to the protected /etc/shadow file.
+Which statement explains how?
+Answer: A. The EUID is root, granting the access the RUID alone lacks.
+Explanation: The effective ID determines the relevant access. The
+real ID still identifies the invoking user.
+
+QUESTION 11.4
+Question: You want a long-running data-cleanup job to stay out of the
+way of your interactive work. Based on the chapter, which approach
+lowers its CPU priority?
+Answer: D. Start it with nice, giving it a higher nice value.
+Explanation: A higher nice value makes the process less favored
+when it competes for CPU time.
+
+QUESTION 11.5
+Question: While reading top, you want to quickly find which processes
+are consuming the most memory. Which interactive key should you press?
+Answer: D. M to sort the process list by memory usage.
+Explanation: Uppercase M sorts top's process list by memory.
+
+QUESTION 11.6
+Question: You need every process on the system, listed for all users,
+using the BSD-style options described in the chapter. Which command
+is correct?
+Answer: A. ps aux, written without a leading dash.
+Explanation: The BSD-style flags include other users' processes and
+processes without a terminal.
+
+QUESTION 11.7
+Question: You schedule a job with at on a fresh Ubuntu 24.04 machine.
+It appears in atq, but the scheduled time passes and the job never
+runs. Based on the chapter, what is the most likely cause?
+Answer: B. The atd background service is not running.
+Explanation: at queues the job. The atd service executes it at the
+scheduled time.
