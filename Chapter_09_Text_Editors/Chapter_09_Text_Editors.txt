@@ -1,0 +1,72 @@
+LFS101 CHAPTER 9 - TEXT EDITORS
+==============================
+
+WHY TEXT EDITORS MATTER
+Linux system settings, shell scripts, and source code often live in plain
+text files. A plain-text editor writes the characters you type. A word
+processor can add formatting that makes a configuration file unreadable to
+the program that uses it. Editing a protected system file also requires
+permission to write it. Use an authorized privileged editor when needed.
+
+CREATING FILES WITHOUT AN EDITOR
+Use `touch notes.txt` to create an empty file. For a one-line file, run:
+
+    printf '%s\n' 'First line' > notes.txt
+
+The `>` redirect replaces existing contents. Use `>>` to append. A
+here-document gives a command several lines of input up to an end marker,
+which is useful in scripts.
+
+NANO AND DESKTOP EDITORS
+`nano notes.txt` opens or creates a file in a terminal. Use the arrow keys
+and type directly. Nano shows common shortcuts at the bottom and uses `^`
+as shorthand for Ctrl. Ctrl+O writes the file, Enter confirms the filename,
+and Ctrl+X exits. Ctrl+W searches.
+
+GNOME Text Editor is a graphical editor. Open the app and choose a file,
+or launch it with `gnome-text-editor notes.txt` if available. Use Ctrl+O
+to open and Ctrl+S to save. Visual Studio Code is a graphical source-code
+editor with an integrated terminal, source control, and extensions. For a
+simple config edit, the desktop editor or nano is often enough.
+
+VI AND VIM
+`vi notes.txt` opens in normal or command mode. In that mode your keys run
+commands. Press `i` to enter insert mode and `Esc` to return to normal mode.
+Use `dd` to delete the current line, `u` to undo, and `/pattern` to search.
+In normal mode, type `:w` to save, `:wq` to save and quit, or `:q!` to
+discard unsaved changes and quit. Vim extends vi and includes `vimtutor`.
+
+EMACS
+In ordinary Emacs text editing, you can type immediately and use key
+combinations for commands. Documentation writes Ctrl as `C-` and Meta
+(usually Alt) as `M-`. Launch with `emacs notes.txt`. `C-x C-s` saves,
+`C-x C-c` exits, and `C-g` cancels a command. `C-h t` opens the tutorial.
+
+SETTING THE DEFAULT EDITOR
+Programs such as `crontab` can open an editor for you. They may look for
+`VISUAL` and `EDITOR`, with the exact precedence depending on the program.
+For Bash, `export EDITOR=nano` and `export VISUAL=nano` set the preference
+in the current shell. Put the settings in the appropriate startup file
+when you want them to apply to future sessions. Git also has its own editor
+setting.
+
+LABS AND PRACTICE
+9.1 Creating a File with nano. Open `nano /tmp/mynotes.txt`, add a few
+lines, use Ctrl+O then Enter to save, and Ctrl+X to exit. Confirm the
+contents with `cat /tmp/mynotes.txt`.
+
+9.2 Editing on the Desktop. Open `/tmp/mynotes.txt` in GNOME Text Editor,
+modify a line, save, and verify the change from the terminal with `cat`.
+
+9.3 Learning with vimtutor. Run `vimtutor` and follow its early exercises
+on cursor movement, insertion, deletion, and saving. The tutorial gives
+you a disposable file to edit.
+
+9.4 Basic Editing with vi. Open `vi /tmp/vitest.txt`. Press `i` and type a
+few lines. Return to normal mode with `Esc`, delete one line with `dd`,
+undo with `u`, and save with `:wq`. Confirm the file with `cat`.
+
+PORTAL STATUS
+The Chapter 9 lesson reached 100% and the knowledge check scored 5/5.
+The lab sections describe the portal walkthroughs. Hands-on execution in
+a separate Linux practice machine is pending.
