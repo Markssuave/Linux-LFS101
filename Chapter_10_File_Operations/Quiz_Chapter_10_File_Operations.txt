@@ -1,0 +1,66 @@
+LFS101 CHAPTER 10 - KNOWLEDGE CHECK
+===================================
+
+Course feedback confirmed all eight answers. Quiz result: 8/8 (100%).
+
+QUESTION 10.1
+Question: You plug a second hard drive into a Linux machine. Unlike on
+Windows, it does not appear as a new "drive letter." How does Linux make
+its contents accessible instead?
+Answer: B. It attaches the drive into the existing tree at a mount point.
+Explanation: Linux gives the additional filesystem a directory path inside
+the existing filesystem tree.
+
+QUESTION 10.2
+Question: A colleague new to Linux sees both / and /root mentioned and asks
+if they're the same thing. What's the correct explanation?
+Answer: C. / is the top of the tree; /root is the root user's home directory.
+Explanation: `/` is the starting directory for absolute paths. `/root` is
+a directory within that tree used by the root account.
+
+QUESTION 10.3
+Question: You want to add a filesystem to /etc/fstab so it mounts automatically
+at every boot. Why do modern distributions identify the partition by its UUID
+rather than a name like /dev/sda5?
+Answer: B. Because device names can change when hardware is added or reordered.
+Explanation: A filesystem UUID usually remains stable across device renaming
+and lets the system find the intended filesystem at boot.
+
+QUESTION 10.4
+Question: You run mount onto a directory called /data that already contains
+several files. What happens to those existing files?
+Answer: C. They are hidden until the filesystem is unmounted, then reappear.
+Explanation: The mounted filesystem supplies the view at `/data` until it
+is unmounted. The underlying directory still holds its original files.
+
+QUESTION 10.5
+Question: You compare two versions of a config file with diff and want the
+output in the format used by modern tools and patches. Which option produces
+it?
+Answer: C. -u, which shows the unified format.
+Explanation: Unified diff shows added and removed lines along with nearby
+unchanged lines for context.
+
+QUESTION 10.6
+Question: You want to back up a directory tree to a remote server, and you
+plan to run the same backup repeatedly. Why is rsync a better fit than cp
+for this?
+Answer: B. rsync skips unchanged files and works across machines over the network.
+Explanation: On later runs, rsync can reuse the remote copy and transfer
+changes instead of copying every file again.
+
+QUESTION 10.7
+Question: Before running an rsync command that includes --delete, you want
+to confirm exactly what it will change without risking any data. What should
+you do?
+Answer: A. Run it first with the --dry-run option and review the output.
+Explanation: A dry run previews the proposed work, including deletions,
+without writing changes to the destination.
+
+QUESTION 10.8
+Question: You need to package an entire directory of files into a single
+compressed archive to share. Which tool bundles the files together, and how
+does compression fit in?
+Answer: B. tar, which bundles the files and can compress them in the same step.
+Explanation: Tar groups files into one archive. An option such as `-z` also
+compresses the archive with gzip.
