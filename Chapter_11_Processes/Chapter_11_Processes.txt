@@ -1,0 +1,76 @@
+LFS101 CHAPTER 11 - PROCESSES
+==============================
+
+PROCESS TYPES, STATES, AND IDS
+A process is a running instance of a program. One command can start
+several processes. Interactive processes take user input, batch jobs run
+without it, and daemons provide services in the background. A PID
+identifies a process, a PPID identifies its parent, and each thread has
+its own TID. PID 1 is usually systemd on modern distributions.
+
+In ps output, R means running or runnable, S means interruptible sleep,
+D means uninterruptible sleep, T means stopped, and Z means zombie. A
+zombie already exited and is waiting for its parent to collect its exit
+status. An orphan is a child whose parent exited while the child was active.
+
+USER IDS, SIGNALS, AND PRIORITY
+The real user ID (RUID) identifies the user who launched a process.
+The effective user ID (EUID) is used for many permission checks.
+The set-user-ID passwd program can run with an effective UID of root
+to update /etc/shadow. Processes also have real and effective group IDs.
+
+Find a process with pgrep name or ps. The command kill PID sends SIGTERM
+by default, allowing cleanup. SIGKILL stops the process without orderly
+cleanup. A normal user can generally signal their own processes.
+
+Niceness ranges from -20 to 19. Higher values reduce scheduling priority.
+Use nice -n 10 command to start a less favored job, and renice -n 10 -p PID
+to change the value for an existing process. Raising priority generally
+requires additional privileges.
+
+LOAD, JOB CONTROL, AND MONITORING
+uptime, w, and top show load averages for 1, 5, and 15 minutes. Linux
+counts runnable tasks and tasks in uninterruptible sleep. Interpret load
+alongside CPU count and CPU and I/O usage.
+
+Use command & to start a background job. Ctrl-Z suspends a foreground
+job. jobs -l lists jobs and their PIDs, bg %1 resumes job 1 in the
+background, and fg %1 brings it to the foreground. A shell job number
+and a system PID identify different things. Background execution and
+CPU scheduling priority are independent.
+
+ps -ef uses System V-style options, while ps aux uses BSD-style options.
+ps -eo pid,ppid,stat,comm selects output columns. pstree shows parent-child
+relationships. In top, M sorts by memory, P sorts by CPU, 1 shows per-CPU
+statistics, k sends a signal, and q exits. htop and the graphical System
+Monitor provide other live views.
+
+ONE-TIME AND RECURRING WORK
+at queues a one-time job for atd to execute. atq lists queued jobs and
+atrm cancels a job by ID. crontab -e edits recurring jobs and crontab -l
+lists them. The five schedule fields are minute, hour, day of month,
+month, and day of week. anacron can run eligible missed periodic jobs
+on machines that are sometimes off. sleep 5 pauses for five seconds.
+
+LABS AND PRACTICE
+11.1 Getting Uptime and Load Averages. Compare uptime, top, and w.
+Watch how the three load averages change over time.
+
+11.2 Background and Foreground Jobs. Launch gnome-calculator or an
+equivalent program from a desktop terminal. Suspend it with Ctrl-Z,
+inspect jobs -l, resume it with bg, and bring it back with fg.
+
+11.3 Using at to Schedule a Task in the Future. Check atd and write a
+test script that appends date to /tmp/datestamp. Queue it with
+at now + 1 minute -f testat.sh and use atq to inspect the queue.
+Check the output file after the scheduled time.
+
+11.4 Scheduling a Periodic Task with cron. Add a short-interval practice
+entry with crontab -e. Verify it with crontab -l and check the script's
+output. Remove the practice entry when finished.
+
+Portal lesson progress: 100%. Lab walkthroughs were reviewed in the
+portal. Command execution in a Linux VM remains pending.
+
+Course lesson:
+https://trainingportal.linuxfoundation.org/learn/course/introduction-to-linux-lfs101/processes/working-with-processes?page=1
