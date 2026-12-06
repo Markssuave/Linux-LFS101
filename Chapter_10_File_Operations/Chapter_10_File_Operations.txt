@@ -1,0 +1,105 @@
+LFS101 CHAPTER 10 - FILE OPERATIONS
+===================================
+
+EVERYTHING IS A FILE AND THE FILESYSTEM TREE
+Linux gives many objects file-like interfaces. Regular files hold data,
+directories organize names, and device nodes give programs a way to access
+hardware. The filesystem is one tree rooted at `/`. `/root` is the home
+directory of the root account. Ordinary users often have directories in
+`/home`.
+
+PARTITIONS, FILESYSTEMS, AND MOUNT POINTS
+A partition is a region of a disk. Formatting makes a filesystem on it,
+such as ext4 or XFS, which organizes its data. Mounting attaches a filesystem
+to an existing directory called a mount point. Its contents are usable
+under that path. Existing files in the mount-point directory are hidden
+while the filesystem is mounted and visible again after unmounting.
+
+`lsblk -f` helps identify devices, filesystems, and UUIDs. A UUID (universally
+unique identifier) helps identify a filesystem when a device name such as
+`/dev/sda5` changes. `/etc/fstab` holds configured mount entries, including
+what to mount, where to mount it, its type, and options. `mount` and
+`findmnt` show active mounts. Use `umount` to detach a filesystem when it is
+idle. `/proc/mounts` exposes a live view from the kernel.
+
+NETWORK FILESYSTEMS
+NFS (Network File System) lets a client mount a shared directory hosted on
+another machine. The server declares what it is willing to share in
+`/etc/exports`. A client can attach that share to a local mount point and
+open the remote files through its own directory tree. SMB/CIFS provides a
+related kind of network sharing and can be used on Linux through Samba.
+
+FINDING YOUR WAY AROUND THE FILESYSTEM
+`/bin` and `/sbin` hold programs traditionally needed early in boot or for
+system maintenance. On merged systems, these paths can link into `/usr`.
+`/usr` holds most installed software and supporting files. `/usr/local`
+is a common place for software installed by the local administrator.
+`/etc` holds system configuration. `/var` holds changing data such as logs
+and caches. `/boot` contains the kernel and other files used during startup.
+`/dev` holds device nodes and special objects such as `/dev/null`, which
+discards input written to it. `/proc` and `/sys` expose live information
+about processes, the kernel, and devices. `/tmp` is for temporary data,
+`/opt` can hold add-on software, and `/srv` can hold data served by the system.
+`/mnt` and `/media` are common places to attach additional storage.
+
+INSPECTING AND COMPARING FILES
+`diff old new` compares text line by line. `-u` gives unified output with
+context and markers for additions and removals. `-c` gives context format,
+`-q` reports whether files differ, and `-r` compares directory trees.
+`cmp` compares two inputs byte by byte. A patch records changes that the
+`patch` command can apply to another copy. `diff3` compares three files,
+typically two edited versions and their common starting point. Review
+potential conflicts before applying changes.
+
+`file path` identifies a file using content signatures and other checks.
+For example, it can distinguish plain text, an executable in ELF format,
+and a directory. An extension is a naming convention and can be misleading.
+
+BACKUPS, RSYNC, AND TEST RESTORES
+A backup is useful if you can restore it. Keep a separate copy, verify what
+it contains, and test extraction or restoration before relying on it.
+`cp` makes a copy and can copy directories with the appropriate flags.
+`rsync` synchronizes files locally or over a network, commonly via SSH,
+and skips unchanged files in repeat runs. `-a` is archive mode and `-v`
+shows details. A source path ending in `/` copies the directory's contents.
+Without the slash, rsync copies the directory itself into the destination.
+`--delete` can remove destination files. Run with `--dry-run` first and
+inspect the proposed changes.
+
+COMPRESSION, ARCHIVES, AND DD
+`gzip`, `bzip2`, and `xz` compress streams or individual files. `zip` can
+archive and compress multiple files in one operation. `tar` bundles files
+into an archive. It can use gzip (`-z`), bzip2 (`-j`), or xz (`-J`) to
+compress that archive. `-c` creates, `-t` lists, `-x` extracts, `-v` shows
+the entries as it works, and `-f` takes the archive filename. Inspect
+unfamiliar archives and restore into a separate directory for testing.
+
+`dd` makes a raw copy of bytes. `if=` names the input, `of=` names the output,
+and `bs=` sets the block size. It can create a disk image or write one to a
+device. Verify the input and output before running it. Writing to a real
+device can overwrite its filesystem and data.
+
+LABS AND PRACTICE
+10.1 Exploring Mounted Filesystems. Compare `cat /etc/fstab`, `mount`, and
+`cat /proc/mounts`. The running system mounts virtual filesystems, and it
+can also have mounts added after boot.
+
+10.2 Comparing Files and Checking Their Types. Create a text file of fruit
+names, copy it to a second file, edit the copy, and compare them with `diff`
+and `diff -u`. Use `file` on the text file, `/bin/ls`, and `/etc` to compare
+the reports for text, an executable, and a directory.
+
+10.3 Archiving (Backing Up) the Home Directory. Create a gzip-compressed
+`backup.tar.gz`, list its entries with `tar -tzf`, and extract into a new
+test directory under `/tmp`. Check a few restored files against their
+originals. These commands illustrate the workflow in a practice VM:
+
+    tar -czf /tmp/backup.tar.gz -C "$HOME" .
+    tar -tzf /tmp/backup.tar.gz
+    mkdir /tmp/restore
+    tar -xzf /tmp/backup.tar.gz -C /tmp/restore
+
+PORTAL STATUS
+The Chapter 10 lesson reached 100% and the knowledge check scored 8/8.
+The lab sections describe the portal walkthroughs. Hands-on execution in
+a separate Linux practice machine is pending.
