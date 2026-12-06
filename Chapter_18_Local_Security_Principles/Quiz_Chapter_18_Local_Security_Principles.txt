@@ -1,0 +1,68 @@
+LFS101 CHAPTER 18 - KNOWLEDGE CHECK
+===================================
+
+The portal showed 7/8 on the first attempt and 8/8 (100%) on the
+retake. The first attempt missed a second correct choice on 18.6.
+
+QUESTION 18.1
+Question: Which of the following utilities can be used to identify how
+long a user account has remained inactive?
+Answer: B. last
+Explanation: last reports recorded login sessions. The most recent
+record helps estimate inactivity within the retained login history.
+
+QUESTION 18.2
+Question: What do we call the user account possessing supreme authority
+over the system?
+Answer: B. root
+Explanation: root is the conventionally named superuser and has UID 0.
+
+QUESTION 18.3
+Question: Which of the following tasks does not require root privileges?
+Select all answers that apply.
+Answer: A. Accessing files that the user has proper permissions to access
+Answer: B. Accessing specific devices such as printers
+Explanation: Ordinary permissions and device or service policy can
+authorize these tasks without administrative access.
+
+QUESTION 18.4
+Question: Identify the log file in which the sudo commands and failures
+are logged in by default under the Debian family.
+Answer: A. /var/log/auth.log
+Explanation: This is the traditional Debian-family authentication log.
+Some installations use the systemd journal, depending on configuration.
+
+QUESTION 18.5
+Question: Name the Linux utility that ensures that passwords, if cracked,
+will only be usable for a limited amount of time.
+Answer: B. chage
+Explanation: chage manages password-aging settings, including the
+maximum number of days a local account password remains valid.
+
+QUESTION 18.6
+Question: Which of the following mechanisms are used to automatically
+verify that passwords created or modified using the passwd utility are
+strong enough? Select all answers that apply.
+Answer: B. PAM
+Answer: C. John The Ripper
+Explanation: The portal expects both choices. A configured PAM
+password-quality module checks a new password during passwd.
+Administrators run John the Ripper separately for password audits.
+
+QUESTION 18.7
+Question: Shadow passwords used on most modern distributions are stored
+under which file?
+Answer: B. ∕etc ∕shadow
+Explanation: The portal shows stylized slashes and spacing. The actual
+Linux path is /etc/shadow, which stores hashes or lock markers and
+password-aging information.
+
+QUESTION 18.8
+Question: What are the various ways in which security can be compromised
+if hardware is accessible? Select all answers that apply.
+Answer: A. Key logging
+Answer: B. Network sniffing
+Answer: D. Remounting and modifying disk content
+Explanation: Physical access can expose input, network traffic, and
+storage to tampering. Physical access controls and disk encryption
+help protect the system.
