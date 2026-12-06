@@ -1,0 +1,55 @@
+LFS101 CHAPTER 17 - PRINTING
+============================
+
+CUPS AND THE PRINT SCHEDULER
+The Common UNIX Printing System (CUPS) manages printer queues and
+print jobs. The scheduler accepts jobs and administrative requests,
+tracks job status, and passes data through the required filters and
+backend. Filters convert job data into a suitable format. A backend
+delivers the job to the destination, for example over IPP or USB.
+
+CUPS commonly uses /etc/cups for configuration, /var/spool/cups for
+queued job files, and /var/log/cups for logs where configured. Use
+the desktop printer settings or the CUPS web interface at
+http://localhost:631/ when the local service and interface are
+enabled. CUPS can attach local printers, share them with authorized
+network clients, and connect to network printers.
+
+SUBMITTING AND MANAGING PRINT JOBS
+    lp document.pdf                 Print to the default destination
+    lp -d office document.pdf       Select the office queue for a job
+    lpoptions -d office             Set the invoking user's default
+    lpstat -p -d                    List printers and the default
+    lpstat -a                       Show which queues accept jobs
+    lpstat -o                       List queued jobs and job IDs
+    lpq -a                          Inspect all print queues
+    cancel office-42                Cancel a job by ID
+
+The lpr, lpq, and lprm tools provide BSD-style alternatives for
+submitting, inspecting, and removing jobs. Use the job ID returned
+by lp or displayed by lpstat -o when canceling a specific job. Use
+systemctl status cups to inspect the service on systems that supply
+a cups.service unit.
+
+POSTSCRIPT AND PDF
+PostScript describes page content for rendering or printing. PDF
+preserves document layout for viewing and printing. enscript can
+format plain text as PostScript. ps2pdf converts PostScript to PDF
+and pdf2ps converts PDF to PostScript. Ghostscript interprets
+PostScript and PDF. Use pdfinfo for document metadata and pdftotext
+when you need to extract selectable text.
+
+Merge PDF pages using a tool that reads the PDF document structure.
+
+    qpdf --empty --pages A.pdf B.pdf C.pdf -- ABC.pdf
+    pdftk A.pdf B.pdf C.pdf cat output ABC.pdf
+
+qpdf and pdftk also support page selection. Keep the input files
+and verify the merged file's page count and order before relying
+on it.
+
+PRACTICE
+In a Linux VM, create a short text file, convert it to PostScript
+and PDF, then merge the PDF with a second file and inspect the result.
+Practice job management on a queue you are authorized to use.
+Hands-on lab execution remains pending.
